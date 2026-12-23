@@ -1,0 +1,300 @@
+import math
+
+g = 9.8
+
+print("=== PAPER 1: JAN 2015 ===")
+# Q1
+d_q1 = 5.0**2 / (2 * g * (math.sin(math.radians(20)) + 0.40 * math.cos(math.radians(20))))
+print(f"P1 Q1: d = {d_q1:.4f} m (sin20={math.sin(math.radians(20)):.4f}, cos20={math.cos(math.radians(20)):.4f}, fk={0.4*1.0*g*math.cos(math.radians(20)):.4f} N)")
+# Q2
+Jx = 0.4 * (-3.0 - 7.0)
+Jy = 0.4 * (6.0 - 6.0)
+print(f"P1 Q2: J = ({Jx:.2f}i + {Jy:.2f}j) N·s, Favg = ({Jx/0.01:.1f}i + {Jy/0.01:.1f}j) N")
+# Q3
+vf = (2.0 * 7.0 + 6.0 * (-5.0)) / (2.0 + 6.0)
+Ki = 0.5*2.0*7.0**2 + 0.5*6.0*(-5.0)**2
+Kf = 0.5*8.0*vf**2
+print(f"P1 Q3: vf = {vf:.4f} m/s, Ki = {Ki:.2f} J, Kf = {Kf:.2f} J, K_lost = {Ki-Kf:.2f} J")
+# Q4
+alpha = 2 * 27.0 / (3.0**2)
+w = alpha * 3.0
+print(f"P1 Q4: alpha = {alpha:.2f} rad/s^2, w = {w:.2f} rad/s")
+# Q5 symbolic: a = T*R*(R-r)/(I + M*R^2)
+
+print("\n=== PAPER 2: JUNE 2015 ===")
+# Q1
+x_max = math.sqrt(1.0 * 5.0**2 / 200.0)
+E_p2q1 = 0.5 * 1.0 * 5.0**2
+print(f"P2 Q1: x_max = {x_max:.4f} m, E = {E_p2q1:.2f} J")
+# Q2
+pi = 1500 * 12.5
+pf = pi - 1.0e4
+vf = pf / 1500
+print(f"P2 Q2: pi = {pi:.1f}, pf = {pf:.1f}, vf = {vf:.4f} m/s North")
+# Q3
+w_4 = 0.05 * 4.0
+at = 2.0 * 0.05
+ar = 2.0 * w_4**2
+print(f"P2 Q3: w(4) = {w_4:.2f} rad/s, at = {at:.2f} m/s^2, ar = {ar:.2f} m/s^2")
+# Q4
+w_10 = 2.1 * 10.0
+W_p2q4 = 0.5 * 5.2 * w_10**2
+print(f"P2 Q4: w(10) = {w_10:.1f} rad/s, W = {W_p2q4:.2f} J")
+# Q5 (m=1, I=0.02, r=0.1, R=0.2, F=5, theta=30)
+m, I, r, R, F, th = 1.0, 0.02, 0.1, 0.2, 5.0, math.radians(30)
+a_bot = R * (m*g*R*math.sin(th) + F*(R-r)) / (I + m*R**2)
+a_top = R * (m*g*R*math.sin(th) + F*(R+r)) / (I + m*R**2)
+fs_bot = I * a_bot / R**2 + F * r / R
+print(f"P2 Q5 (bottom pull, as Fig 2): a = {a_bot:.4f} m/s^2, fs = {fs_bot:.4f} N (if top pull: {a_top:.4f} m/s^2)")
+
+print("\n=== PAPER 3: JUNE 2016 ===")
+# Q1
+k_p3q1 = 2 * 0.004 * g * 20.0 / (0.07**2)
+v_10 = math.sqrt(2 * g * 10.0)
+print(f"P3 Q1: k = {k_p3q1:.4f} N/m, v(10m) = {v_10:.4f} m/s")
+# Q2
+dp_bullet = 0.004 * (-450.0 - 450.0)
+F_super = (100 / 60.0) * abs(dp_bullet)
+print(f"P3 Q2: |dp| = {abs(dp_bullet):.2f} kg·m/s, Favg = {F_super:.2f} N")
+# Q3
+t_stop = 100.0 / 5.0
+th_stop = 100.0 * t_stop + 0.5 * (-5.0) * t_stop**2
+print(f"P3 Q3: t = {t_stop:.1f} s, theta = {th_stop:.1f} rad ({th_stop/(2*math.pi):.2f} rev)")
+# Q4
+I_p3q4 = 12.0**2 / (2 * 1.0)
+w_p3q4 = 2 * 1.0 / 12.0
+print(f"P3 Q4: I = {I_p3q4:.2f} kg·m^2, w = {w_p3q4:.4f} rad/s")
+# Q5
+w_star = 3.5e-4 * 9
+print(f"P3 Q5: w_f = {w_star:.4e} rad/s")
+
+print("\n=== PAPER 4: AUGUST 2016 ===")
+# Q1
+v1f = (5*3 + 10*2 - 10*2.5) / 5.0
+Ki = 0.5*5*9 + 0.5*10*4
+Kf = 0.5*5*v1f**2 + 0.5*10*2.5**2
+print(f"P4 Q1: v1f = {v1f:.2f} m/s, Ki = {Ki:.2f} J, Kf = {Kf:.2f} J, dK = {Kf-Ki:.2f} J")
+# Q2
+E_tot = 0.5 * 5.0 * 0.1**2
+x_p4q2 = math.sqrt((2*E_tot - 0.2*0.3**2) / 5.0)
+vmax = math.sqrt(2*E_tot / 0.2)
+print(f"P4 Q2: E = {E_tot:.4f} J, x = ±{x_p4q2:.4f} m, vmax = {vmax:.4f} m/s")
+# Q3 (also P5 Q2b)
+# 0.5*k*d^2 - m*g*d - m*g*h = 0 -> 800 d^2 - 11.76 d - 9.408 = 0
+A, B, C = 0.5*1600, -1.20*g, -1.20*g*0.80
+disc = B**2 - 4*A*C
+d_max = (-B + math.sqrt(disc)) / (2*A)
+d_neg = (-B - math.sqrt(disc)) / (2*A)
+print(f"P4 Q3 / P5 Q2b: {A} d^2 + ({B:.4f}) d + ({C:.4f}) = 0 -> d = {d_max:.4f} m ({d_max*100:.2f} cm), neg={d_neg:.4f}")
+# Q4
+R_ring = 1.20 / 2.0
+v_cm = 3.00 * R_ring
+K_ring = 0.5*2.20*v_cm**2 + 0.5*(2.20*R_ring**2)*3.00**2
+print(f"P4 Q4: R = {R_ring:.2f} m, v_cm = {v_cm:.2f} m/s, K = {K_ring:.4f} J, v_top = {2*v_cm:.2f}i, v_bot = 0")
+# Q5
+M_bar = 90.0 / g
+I_bar = (1/3) * M_bar * 2.0**2
+L_ball_i = 3.0 * 10.0 * 1.50
+L_ball_f = 3.0 * (-6.0) * 1.50
+w_bar = (L_ball_i - L_ball_f) / I_bar
+print(f"P4 Q5: M_bar = {M_bar:.4f} kg, I_bar = {I_bar:.4f} kg·m^2, dL_bar = {L_ball_i-L_ball_f:.2f}, w_bar = {w_bar:.4f} rad/s")
+
+print("\n=== PAPER 5: JAN 2017 ===")
+# Q1
+vf_fish = (15.0 * 1.10) / (15.0 + 4.50)
+Ki_f = 0.5 * 15.0 * 1.10**2
+Kf_f = 0.5 * 19.50 * vf_fish**2
+print(f"P5 Q1: vf = {vf_fish:.4f} m/s, Ki = {Ki_f:.4f} J, Kf = {Kf_f:.4f} J, K_lost = {Ki_f-Kf_f:.4f} J")
+# Q2a
+x_p5q2a = math.sqrt(2 * 3.20 / 1600.0)
+print(f"P5 Q2a: x = {x_p5q2a:.4f} m ({x_p5q2a*100:.2f} cm), (b) same as P4 Q3: {d_max:.4f} m")
+# Q3
+m1, m2, R_p = 2.0, 3.0, 0.150 / 2.0
+a_p5q3 = 2 * 1.20 / (0.800**2)
+T1 = m1 * a_p5q3
+T2 = m2 * (g - a_p5q3)
+alpha_p = a_p5q3 / R_p
+I_p = (T2 - T1) * R_p / alpha_p
+print(f"P5 Q3: a = {a_p5q3:.4f} m/s^2, T1 = {T1:.4f} N, T2 = {T2:.4f} N, alpha = {alpha_p:.2f} rad/s^2, I = {I_p:.5f} kg·m^2")
+# Q4
+Us = 0.5 * 1400.0 * 0.10**2
+d_nf = Us / (0.200 * g * math.sin(math.radians(60)))
+d_fr = Us / (0.200 * g * (math.sin(math.radians(60)) + 0.400 * math.cos(math.radians(60))))
+print(f"P5 Q4: Us = {Us:.2f} J, d_no_fric = {d_nf:.4f} m, d_fric = {d_fr:.4f} m")
+# Q5
+w_sk_f = 0.800 * 2.34 / 0.363
+wi_rad = 0.800 * 2 * math.pi
+wf_rad = w_sk_f * 2 * math.pi
+Ki_sk = 0.5 * 2.34 * wi_rad**2
+Kf_sk = 0.5 * 0.363 * wf_rad**2
+print(f"P5 Q5: wf = {w_sk_f:.4f} rev/s, Ki = {Ki_sk:.2f} J, Kf = {Kf_sk:.2f} J, ratio Kf/Ki = {Kf_sk/Ki_sk:.4f}")
+
+print("\n=== PAPER 6: JUNE 2017 ===")
+# Q1
+W_tea = 0.3 * g * 0.5
+print(f"P6 Q1: W = {W_tea:.2f} J")
+# Q2
+W_air = 0.5 * 1.0 * 17.0**2 - 1.0 * g * 30.0
+print(f"P6 Q2: W_air = {W_air:.2f} J")
+# Q3
+J_p6q3 = 0.5 * (6-2) * 8.0
+dv_p6q3 = J_p6q3 / 2.0
+print(f"P6 Q3: J = {J_p6q3:.2f} N·s, dv = {dv_p6q3:.2f} m/s")
+# Q4
+w0_p6q4 = 15.0 * 2 * math.pi / 60
+wf_p6q4 = 100.0 * 2 * math.pi / 60
+al_p6q4 = (wf_p6q4 - w0_p6q4) / 5.0
+I_p6q4 = 1.8 / al_p6q4
+print(f"P6 Q4: w0={w0_p6q4:.4f}, wf={wf_p6q4:.4f}, alpha={al_p6q4:.4f} rad/s^2, I={I_p6q4:.4f} kg·m^2")
+# Q5
+r_p6 = 0.04
+a1 = 2 * 1.5 / (0.8**2)
+v1 = a1 * 0.8
+w1 = v1 / r_p6
+alpha1 = a1 / r_p6
+alpha2 = w1 / 0.4
+T_p6 = 3.0 * (g - a1)
+I_p6 = T_p6 * r_p6 / (alpha1 + alpha2)
+tau_f = I_p6 * alpha2
+print(f"P6 Q5: a1={a1:.4f} m/s^2, v1={v1:.4f} m/s, w1={w1:.4f} rad/s, alpha1={alpha1:.4f}, alpha2={alpha2:.4f}, T={T_p6:.4f} N, I={I_p6:.6f} kg·m^2, tau_f={tau_f:.4f} N·m")
+
+print("\n=== PAPER 7: JAN 2019 ===")
+# Q1
+N_p7 = 120 * g * math.cos(math.radians(30))
+fk_p7 = 0.25 * N_p7
+Eth_p7 = fk_p7 * 100.0
+h_p7 = 100.0 * math.sin(math.radians(30))
+v_p7 = math.sqrt(2 * (120 * g * h_p7 - Eth_p7) / 120)
+print(f"P7 Q1: N={N_p7:.2f} N, fk={fk_p7:.2f} N, Eth={Eth_p7:.2f} J, h={h_p7:.1f} m, v={v_p7:.4f} m/s")
+# Q2
+k_net = 2 * 72 * g * (15.0 + 1.2) / (1.2**2)
+print(f"P7 Q2: k = {k_net:.2f} N/m")
+# Q3
+sin_th = 3.2 * math.sin(math.radians(25)) / 2.3
+th_ball = math.degrees(math.asin(sin_th))
+v0_cue = 3.2 * math.cos(math.radians(25)) + 2.3 * math.cos(math.radians(th_ball))
+# K/m comparison:
+Ki_m = 0.5 * v0_cue**2
+Kf_m = 0.5 * (3.2**2 + 2.3**2)
+print(f"P7 Q3: sin(th)={sin_th:.4f}, theta={th_ball:.2f} deg, v0={v0_cue:.4f} m/s, Ki/m={Ki_m:.4f}, Kf/m={Kf_m:.4f}, dK/m={Kf_m-Ki_m:.4f}")
+# Q4
+v_cm_p7q4 = math.sqrt(20.0 / (0.7 * 3.0))
+dh_p7q4 = 1.0 * math.sin(math.radians(30))
+K_new = 20.0 - 3.0 * g * dh_p7q4
+print(f"P7 Q4: v_cm={v_cm_p7q4:.4f} m/s, K_new={K_new:.2f} J (dU={3*g*dh_p7q4:.2f} J)")
+# Q5
+tau_p7q5 = 43 * 0.52
+t_p7q5 = 250 / tau_p7q5
+print(f"P7 Q5: tau={tau_p7q5:.2f} N·m, t={t_p7q5:.4f} s")
+
+print("\n=== PAPER 8: JUNE 2019 ===")
+# Q1
+h_p8 = 4.8 * math.sin(math.radians(20))
+v_p8 = math.sqrt(0.45**2 + 2 * g * h_p8)
+print(f"P8 Q1: h={h_p8:.4f} m, v={v_p8:.4f} m/s (WRONG PDF: cos20 & no sqrt gave {0.45**2 + 2*g*4.8*math.cos(math.radians(20)):.2f})")
+# Q2
+k_p8 = 8.0 * g / 0.10
+h_p8q2 = (0.5 * k_p8 * 0.40**2) / (8.0 * g)
+print(f"P8 Q2: k={k_p8:.1f} N/m, h_max from release = {h_p8q2:.4f} m")
+# Q3
+J_p8 = 0.140 * (6.3 + 7.8)
+F_p8 = J_p8 / 0.005
+print(f"P8 Q3: J={J_p8:.4f} N·s, Favg={F_p8:.2f} N")
+# Q4
+a_p8 = 15.0 * g / (15.0 + 0.5 * 12.0)
+T_p8 = 0.5 * 12.0 * a_p8
+v_p8q4 = math.sqrt(2 * a_p8 * 10.0)
+print(f"P8 Q4: a={a_p8:.4f} m/s^2, T={T_p8:.2f} N, v(10m)={v_p8q4:.4f} m/s")
+# Q5
+v_hoop = math.sqrt(g * 0.75)
+w_hoop = v_hoop / 0.08
+print(f"P8 Q5: v={v_hoop:.4f} m/s, w={w_hoop:.4f} rad/s")
+
+print("\n=== PAPER 9: 2023 ===")
+# Q1
+W_g_p9 = 2.0 * g * 0.75 * math.sin(math.radians(30))
+print(f"P9 Q1: W_N = 0 J, W_g = {W_g_p9:.2f} J")
+# Q2
+p1 = 150 * 12.0
+p2 = 150 * 6.0
+Jx2 = p2 * math.cos(math.radians(60)) - p1
+Jy2 = p2 * math.sin(math.radians(60))
+J_mag = math.sqrt(Jx2**2 + Jy2**2)
+ang_J = math.degrees(math.atan2(Jy2, Jx2))
+print(f"P9 Q2: p1={p1}, p2={p2}, Jx={Jx2:.2f}, Jy={Jy2:.2f}, |J|={J_mag:.4f} kg·m/s, angle={ang_J:.2f}° (30° above -x), Favg={J_mag/1.1:.2f} N")
+# Q3
+v2f_p9 = (2.0*6.0 - 2.0*(-1.0)) / 4.0
+Ki_p9 = 0.5*2.0*36
+Kf_p9 = 0.5*2.0*1.0 + 0.5*4.0*v2f_p9**2
+print(f"P9 Q3: v2f={v2f_p9:.2f} m/s, Ki={Ki_p9:.2f} J, Kf={Kf_p9:.2f} J, K_lost={Ki_p9-Kf_p9:.2f} J")
+# Q4
+w0_9 = 15.0 * 2 * math.pi / 60
+wf_9 = 75.0 * 2 * math.pi / 60
+al_9 = (wf_9 - w0_9) / 2.5
+I_9 = 4.0 / al_9
+print(f"P9 Q4: w0={w0_9:.4f}, wf={wf_9:.4f}, alpha={al_9:.5f} rad/s^2 (4pi/5), I={I_9:.5f} kg·m^2")
+# Q5
+I_f_9 = 500 + 40 * 2.0**2
+w_f_9_rpm = 500 * 7.0 / I_f_9
+w_f_9_rads = w_f_9_rpm * 2 * math.pi / 60
+print(f"P9 Q5: If={I_f_9}, wf={w_f_9_rpm:.4f} rev/min ({w_f_9_rads:.4f} rad/s)")
+
+print("\n=== PAPER 10: JAN 2024 ===")
+# Q1
+h_max_10 = 22.5**2 / (2 * g)
+v_half_10 = math.sqrt(22.5**2 - 2 * g * (0.5 * h_max_10))
+print(f"P10 Q1: h_max={h_max_10:.4f} m, v(0.5h_max)={v_half_10:.4f} m/s")
+# Q2
+J_10 = 0.1 * 10.0
+F_10 = J_10 / 0.4
+print(f"P10 Q2: |J|={J_10:.2f} kg·m/s, F={F_10:.2f} N")
+# Q3
+v2i_10 = (5.0 * 3.2 - 2.0 * 5.0) / 3.0
+Ki_10 = 0.5*2.0*25.0 + 0.5*3.0*v2i_10**2
+Kf_10 = 0.5*5.0*3.2**2
+print(f"P10 Q3: v2i={v2i_10:.4f} m/s (same dir as m1), Ki={Ki_10:.2f}, Kf={Kf_10:.2f}, dK={Kf_10-Ki_10:.2f} J")
+# Q4
+fk_10 = 0.20 * 20.0
+tau_10 = -fk_10 * 0.34
+I_10 = 0.5 * 90.0 * 0.34**2
+al_10 = tau_10 / I_10
+w0_10 = 90.0 * 2 * math.pi / 60
+th_10 = -w0_10**2 / (2 * al_10)
+rev_10 = th_10 / (2 * math.pi)
+print(f"P10 Q4: fk={fk_10} N, tau={tau_10:.2f} N·m, I={I_10:.4f} kg·m^2, alpha={al_10:.5f} rad/s^2, th={th_10:.2f} rad, rev={rev_10:.4f} rev")
+# Q5
+I_d_10 = 0.5 * 200 * 2.5**2
+I_i_10 = I_d_10 + 15 * 2.5**2
+w_f_10 = I_i_10 * 2.0 / I_d_10
+print(f"P10 Q5: I_d={I_d_10:.2f}, I_i={I_i_10:.2f}, wf={w_f_10:.4f} rad/s")
+
+print("\n=== PAPER 11: JUNE 2024 ===")
+# Q1
+E_11 = 0.5 * 1.5 * 3.0**2
+x_11 = math.sqrt(2 * E_11 / 600.0)
+print(f"P11 Q1: x={x_11:.4f} m, E={E_11:.2f} J")
+# Q2
+p1_11 = 180 * 12.0
+p2_11 = 180 * 6.0
+Jx_11 = p2_11 * math.cos(math.radians(60)) - p1_11
+Jy_11 = p2_11 * math.sin(math.radians(60))
+J_11 = math.sqrt(Jx_11**2 + Jy_11**2)
+F_11 = J_11 / 1.6
+print(f"P11 Q2: p1={p1_11}, p2={p2_11}, Jx={Jx_11:.1f}, Jy={Jy_11:.2f}, J={J_11:.4f} kg·m/s, Favg={F_11:.4f} N")
+# Q3
+v_11 = (1500*20 + 2500*5) / 4000
+Ki_11 = 0.5*1500*400 + 0.5*2500*25
+Kf_11 = 0.5*4000*v_11**2
+print(f"P11 Q3: vf={v_11:.4f} m/s, Ki={Ki_11:.2f}, Kf={Kf_11:.2f}, K_lost={Ki_11-Kf_11:.2f} J")
+# Q4
+al_11 = 12.0 / 6.0
+w_11 = al_11 * 4.0
+K_11 = 0.5 * 6.0 * w_11**2
+print(f"P11 Q4: alpha={al_11:.2f} rad/s^2, w(4)={w_11:.1f} rad/s, K={K_11:.2f} J")
+# Q5
+tau_net_11 = 100.0 * 0.20 - 40.0 * 0.40
+al_5_11 = tau_net_11 / 3.2
+th_5_11 = 0.5 * al_5_11 * 20.0**2
+rev_5_11 = th_5_11 / (2 * math.pi)
+print(f"P11 Q5: tau_net={tau_net_11:.2f} N·m, alpha={al_5_11:.4f} rad/s^2, theta={th_5_11:.1f} rad, rev={rev_5_11:.4f} rev")
+
